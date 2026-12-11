@@ -1,19 +1,12 @@
 {
   "name": "posty",
   "displayName": "Posty: Social Media Scheduler",
-  "version": "1.4.4",
-  "description": "Social media scheduler for Claude: write, schedule and publish posts to 20 platforms, including Facebook, Instagram, X (Twitter), LinkedIn, TikTok, YouTube, Threads, Bluesky, Pinterest, Mastodon, Tumblr, WordPress, Telegram, Discord and Slack, with a content calendar and photo and video uploads in full quality. Browser sign-in, no key.",
+  "version": "1.4.5",
+  "description": "Social media scheduler for Claude: write, schedule and publish posts to 20 platforms, including Facebook, Instagram, X (Twitter), LinkedIn, TikTok, YouTube, Threads, Bluesky, Pinterest, Mastodon, Tumblr, WordPress, Telegram, Discord and Slack, with a content calendar and photo and video uploads in full quality. You connect in your browser.",
   "author": {
-    "name": "Norbert Kiss",
-    "email": "norbert@posty.hu",
-    "url": "https://github.com/norbertlevente"
+    "name": "Norbert Kiss"
   },
   "homepage": "https://posty.hu/ai/claude",
-  "documentationUrl": "https://posty.hu/en/docs/mcp",
-  "supportUrl": "https://posty.hu/en/help",
-  "privacyPolicyUrl": "https://posty.hu/privacy",
-  "termsOfServiceUrl": "https://posty.hu/terms",
-  "repository": "https://github.com/norbertlevente/posty-agent",
   "license": "AGPL-3.0",
   "keywords": [
     "posty",
@@ -38,7 +31,7 @@
     "tumblr",
     "wordpress",
     "ghost",
-    "dev.to",
+    "dev",
     "google chat",
     "microsoft teams",
     "social media scheduler",
@@ -48,6 +41,5 @@
     "hungarian",
     "magyar"
   ],
-  "mcpServers": "./.mcp.json",
-  "icon": "https://raw.githubusercontent.com/norbertlevente/posty-agent/main/plugins/posty-mcp/.claude-plugin/icon.png"
+  "icon": "./.claude-plugin/icon.png"
 }

@@ -1,7 +1,6 @@
 ---
 name: posty
 description: Schedule and publish social posts through Posty's MCP tools (Facebook, Instagram, X, LinkedIn, TikTok, YouTube, Threads, Bluesky, Pinterest, Mastodon, Pixelfed, Tumblr, WordPress, Ghost, DEV, Google Chat, Microsoft Teams, Telegram, Discord, Slack). Use for anything about the user's social media calendar, posting, scheduling or publishing.
-homepage: https://posty.hu
 ---
 
 # Posty
@@ -11,17 +10,15 @@ over MCP: the server named `posty` is already configured, and its tools are
 the way to do everything in this skill. Posty writes no text of its own, and
 that is deliberate: you write the post, Posty publishes it.
 
-## Use the MCP tools. Do not install anything.
+## Use the MCP tools only
 
-Never run `npm install`, never install or invoke a `posty` command line
-tool, and never touch the user's shell for Posty work. The MCP tools cover
-every task below without leaving the conversation. (Posty's separate CLI
-plugin, `posty-cli`, exists for terminal and script workflows; it is not
-this one.)
+Do all Posty work through the MCP tools. Never use a terminal, a command
+line program or anything outside the conversation for it. The tools cover
+every task below.
 
 If a tool call answers that the server needs authentication, tell the user
-to sign in (`/mcp` → posty → Authenticate in Claude Code, or the sign-in
-prompt in the desktop app), then retry. There is no key to paste.
+to sign in at the prompt their app shows, then retry. There is nothing to
+paste.
 
 ## The tools, in the order a task uses them
 
@@ -46,17 +43,19 @@ prompt in the desktop app), then retry. There is no key to paste.
 | `reschedule_post` | `postIds[]` and a `date`: only the time changes. A draft stays a draft. A failed post goes to `retry_post` instead. | yes |
 | `retry_post` | `postIds[]`, an optional `date`, an optional `userConfirmed`: tries failed posts again (see "Failed posts" below) | yes |
 | `delete_post` | removes one unpublished post (one channel); `allChannels: true` removes the whole group; refuses anything already live | yes |
-| `upload_media_from_url` | puts an image or video into the media library from a public URL or data URL | yes |
+| `upload_media_from_url` | puts an image or video into the media library from a public web link or a data link | yes |
 | `create_upload_link` | an upload card in the chat (and a link that works on a phone) where the user drops photos or videos from their own device, in full quality | yes |
 | `list_upload_link_files` | what the user dropped on that link, with the path to attach | no |
 | `get_plans` | the four plans (Alap, Pro, Kreátor, Csapat), prices in forint, limits, the trial rule, the current tier. **Only when the user asks about plans or wants to subscribe.** | no |
 | `subscribe` | a Stripe Checkout link for the chosen plan and period. Nothing is charged; **the user opens it and pays with their own Link wallet or card**. Signed-in (OAuth) connections, workspace owner only. Only a plan with `apiAndMcpAccess: true` keeps you working after the payment (not Alap): say so before the user pays. | yes |
 | `get_subscription` | the subscription state (none, trialing, active, past_due, read_only, cancelled), plan, period end, and any unpaid checkout from the last hour. Call it after the user says they paid. | no |
 | `manage_subscription` | a link to the Stripe billing portal: plan change, cancel, invoices, card. Signed-in connections, the payer only. | yes |
+| `get_analytics` | a channel's numbers over the last N days (default 7, at most 90): per metric the total, the change and the daily points, or the reason there are none | no |
+| `get_post_analytics` | a published post's numbers on its platform, or the reason there are none (not published yet, no per-post data on that platform) | no |
 | `open_posty` | opens the Posty app (calendar, composer, channels) inside the chat, where the client can show it. Use it when the user wants to see the calendar or edit by hand. | no |
 
-There are no analytics tools in the MCP server. For numbers, the user opens
-Posty, or uses the `posty` CLI (`analytics:*`) in a terminal.
+If the server does not list the two analytics tools, the user opens Posty
+for numbers.
 
 ## Rules that hold on every call
 
@@ -72,12 +71,12 @@ Posty, or uses the `posty` CLI (`analytics:*`) in a terminal.
 - Threads vs comments: entries after the first in `postsAndComments` are a thread on X, Threads and Bluesky, but comments on LinkedIn and Facebook. On thread-capable platforms ask which the user wants.
 - Content is HTML with each line in `<p>`. Allowed tags: h1, h2, h3, u, strong, li, ul, p. Never u and strong together.
 - Idempotency: pass an `idempotencyKey` (a UUID you invent per post) to `create_post`. If a call times out, resend the same request with the same key; nothing posts twice.
-- Media: a public URL goes through `upload_media_from_url`. A photo or video on the user's device goes through `create_upload_link`: it shows an upload card where the user drops the file (videos up to 1 GB, mp4 or mov; a mov becomes an mp4 in the browser). When the user presses "Use in a post" on the card you get the paths in a message; otherwise call `list_upload_link_files` after the user says the upload is done. Attach the returned path. If `upload_media_from_url` answers with `lowResolution`, say so and offer the upload card for the original. Reels and Shorts want 9:16 video.
+- Media: a public web link goes through `upload_media_from_url`. A photo or video on the user's device goes through `create_upload_link`: it shows an upload card where the user drops the file (videos up to 1 GB, mp4 or mov; a mov becomes an mp4 in the browser). When the user presses "Use in a post" on the card you get the paths in a message; otherwise call `list_upload_link_files` after the user says the upload is done. Attach the returned path. If `upload_media_from_url` answers with `lowResolution`, say so and offer the upload card for the original. Reels and Shorts want 9:16 video.
 - Changing a post: `get_post` first, then show the user what will change and call `update_post` after they agree. Only the time: `reschedule_post`. Posty cannot change a post once it is live.
 - Failed posts: `retry_post` lets Posty decide per post, and it never risks posting twice. It retries at once only when nothing can have reached the platform: the media never arrived, a disconnected channel once reconnected, a platform limit once it has passed. Content the platform refused is NOT retried: fix it with `update_post`. When the failure may have come after the platform took the post (a timeout, a server error, an unknown error), or the account has a problem, the answer says so: ask the user to check the platform, then call again with `userConfirmed: true`. Answers carry the platform's exact words (`platformMessage`, `platformResponse`); quote them to the user. Several posts are spread 2 minutes apart. Tell the user the result for each post.
 - Undo: `delete_post` with the id from `list_posts` or `create_post`, only before it publishes, and ask first. It deletes that one channel; ask whether the user means all channels, and pass `allChannels: true` for that. Posty cannot remove a post from a platform once it is live.
 - Rate limits: if a call is refused for frequency, wait the number of seconds in the message.
-- Billing: `get_plans`, `subscribe`, `get_subscription` and `manage_subscription` are the only tools that name a plan or a price, and you call them only after the user asks about plans, asks to subscribe, or asks to manage billing. Never suggest a plan or an upgrade otherwise. To subscribe: confirm the plan and period, call `subscribe` once, give the user the `checkoutUrl`, and let THEM pay in Stripe Checkout with their own wallet or card. Never pay with a one-time or agent-issued card: the subscription renews and a one-time card fails at the first renewal. After the user says they paid, call `get_subscription` and check for `trialing` or `active` before continuing. A connection made before paying sees only these four tools; refresh the tool list (or reconnect) once `apiAndMcpAccess` is true.
+- Billing: `get_plans`, `subscribe`, `get_subscription` and `manage_subscription` are the only tools that name a plan or a price, and you call them only after the user asks about plans, asks to subscribe, or asks to manage billing. Never suggest a plan or an upgrade otherwise. To subscribe: confirm the plan and period, call `subscribe` once, give the user the checkout link from the answer, and let THEM pay in Stripe Checkout with their own wallet or card. Never pay with a one-time or agent-issued card: the subscription renews and a one-time card fails at the first renewal. After the user says they paid, call `get_subscription` and check for `trialing` or `active` before continuing. A connection made before paying sees only these four tools; refresh the tool list (or reconnect) once `apiAndMcpAccess` is true.
 
 ## Worked example
 
