@@ -1,18 +1,15 @@
 {
   "name": "posty",
   "displayName": "Posty: Social Media Scheduler",
-  "version": "1.4.9",
-  "description": "Social media scheduler for Claude: write, schedule and publish posts to Facebook, Instagram, X (Twitter), LinkedIn, TikTok, YouTube, Threads, Bluesky, Pinterest, Telegram, Discord and Slack, with a content calendar and photo and video uploads in full quality. Browser sign-in, no key.",
+  "version": "1.4.10",
+  "description": "Social media scheduler for Claude: write, schedule and publish posts to 21 platforms, including Facebook, Instagram, X (Twitter), LinkedIn, TikTok, YouTube, Threads, Bluesky, Pinterest, Google Business Profile, Telegram, Discord and Slack, with a content calendar and photo and video uploads in full quality. YouTube videos are saved as drafts that you publish in Posty. Browser sign-in, no key.",
   "author": {
     "name": "Norbert Kiss",
     "email": "norbert@posty.hu",
     "url": "https://github.com/norbertlevente"
   },
   "homepage": "https://posty.hu/ai/claude",
-  "documentationUrl": "https://posty.hu/en/docs/mcp",
-  "supportUrl": "https://posty.hu/en/help",
   "privacyPolicyUrl": "https://posty.hu/privacy",
-  "termsOfServiceUrl": "https://posty.hu/terms",
   "repository": "https://github.com/norbertlevente/posty-agent",
   "license": "AGPL-3.0",
   "keywords": [
@@ -33,6 +30,11 @@
     "discord",
     "slack",
     "pinterest",
+    "wordpress",
+    "tumblr",
+    "mastodon",
+    "linkedin pages",
+    "google business profile",
     "social media scheduler",
     "schedule posts",
     "content calendar",
