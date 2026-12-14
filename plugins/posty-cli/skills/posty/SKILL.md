@@ -1,6 +1,6 @@
 ---
 name: posty
-description: Posty schedules and publishes social posts from the command line to Facebook, Instagram, X, LinkedIn, TikTok, YouTube, Threads, Bluesky, Pinterest, Telegram, Discord and Slack, plus Mastodon, Pixelfed, Tumblr, WordPress, Ghost, Dev.to, Google Chat and Microsoft Teams in beta.
+description: Posty schedules and publishes social posts from the command line to Facebook, Instagram, X, LinkedIn, TikTok, Threads, Bluesky, Pinterest, Telegram, Discord and Slack, plus Mastodon, Pixelfed, Tumblr, WordPress, Ghost, Dev.to, Google Chat and Microsoft Teams in beta.
 homepage: https://posty.hu
 metadata: {"openclaw":{"emoji":"🌎","requires":{"bins":[],"env":[]}}}
 ---
@@ -44,7 +44,6 @@ enabled and not supported. Posty adds channels over time, so
 | Instagram (professional account, no Facebook Page) | `instagram-standalone` | Live |
 | LinkedIn (member feed) | `linkedin` | Live |
 | TikTok | `tiktok` | Live |
-| YouTube | `youtube` | Live |
 | Threads | `threads` | Live |
 | Bluesky | `bluesky` | Live |
 | Pinterest | `pinterest` | Live (a pin needs a `board` id) |
@@ -343,20 +342,17 @@ its `value` (the entries: `content` and `image`, the media items) and its
   "tags": [],
   "posts": [
     {
-      "integration": { "id": "<youtube-id>" },
+      "integration": { "id": "<instagram-id>" },
       "value": [
         {
-          "content": "Video description",
+          "content": "Reel caption",
           "image": [
             { "id": "v1", "path": "<.path from posty upload>", "alt": "What the video shows", "thumbnailTimestamp": 2500 }
           ]
         }
       ],
       "settings": {
-        "title": "Video title",
-        "type": "public",
-        "selfDeclaredMadeForKids": "no",
-        "tags": [{ "value": "tech", "label": "Tech" }]
+        "post_type": "post"
       }
     },
     {
@@ -459,7 +455,7 @@ string `integrations:trigger` accepts. Never guess a method name.
 | Pinterest (`pinterest`) | `boards` | `settings.board` |
 | Discord (`discord`) | `channels` | `settings.channel` |
 | Slack (`slack`) | `channels` | `settings.channel` |
-| X, Facebook, Instagram without a Page, Threads, Bluesky, YouTube, LinkedIn, TikTok, Telegram | none | |
+| X, Facebook, Instagram without a Page, Threads, Bluesky, LinkedIn, TikTok, Telegram | none | |
 
 For the beta channels (WordPress and Dev.to have some), read `tools` from
 `integrations:settings`. A method that
@@ -490,8 +486,7 @@ posty integrations:trigger "$PIN_ID" boards | jq '.output'
    to post it on X themselves.
 4. **Read `notices` in every `posts:create` result and tell the user.** It
    lists the links that were removed, and the 24 hour caps: some platforms
-   accept only so many posts from one account in 24 hours (YouTube about 10,
-   TikTok about 15). Past the cap, offer to spread the posts over more days.
+   accept only so many posts from one account in 24 hours (TikTok about 15). Past the cap, offer to spread the posts over more days.
 5. **HTTP 402: the monthly X quota is used up.** The workspace has a monthly
    number of X posts (each thread entry counts as one). When it is used up, X
    posts can only be saved as drafts until the reset date the message gives.
@@ -584,7 +579,6 @@ listed does not exist, and sending it is a `400`. All channels:
   `graduation_strategy` (`MANUAL` or `SS_PERFORMANCE`).
 - **TikTok (`tiktok`):** `privacy_level` and `content_posting_method`
   **required**.
-- **YouTube (`youtube`):** `title` and `type` **required**.
 - **Pinterest (`pinterest`):** `board` **required** (from the `boards` tool);
   optional `title` (up to 100 characters) and `link`.
 - **Discord, Slack:** `channel` **required** (from the `channels` tool).
@@ -697,6 +691,6 @@ posty posts:create --help
 - PROVIDER_SETTINGS.md: the settings of every channel.
 - SUPPORTED_FILE_TYPES.md: the eight accepted media types.
 - HOW_TO_RUN.md: installing and running the CLI.
-- examples/: ready `--json` files (threads, several channels, YouTube, TikTok).
+- examples/: ready `--json` files (threads, several channels, TikTok).
 - The `posty-writing` skill: ideas, hooks, formats and a check before
   publishing.

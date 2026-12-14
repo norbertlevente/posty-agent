@@ -530,7 +530,6 @@ made for.
 | Instagram (no Facebook Page) | `instagram-standalone` | `post_type` required |
 | LinkedIn | `linkedin` | none required |
 | TikTok | `tiktok` | `privacy_level`, `content_posting_method` required |
-| YouTube | `youtube` | `title`, `type` required |
 | Threads | `threads` | none |
 | Bluesky | `bluesky` | none |
 | Telegram | `telegram` | none |

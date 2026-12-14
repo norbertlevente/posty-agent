@@ -1,7 +1,7 @@
 # Posty for Cursor and Grok Bot
 
 Write, schedule and publish social media posts without leaving the editor:
-Facebook, Instagram, X, LinkedIn, TikTok, YouTube, Threads, Bluesky,
+Facebook, Instagram, X, LinkedIn, TikTok, Threads, Bluesky,
 Telegram, Discord, Slack and Pinterest. Posty previews every post per account (name,
 @handle, local publish time, character count) and creates it only after you
 confirm.

@@ -9,7 +9,7 @@ Rules that hold for every pattern:
 - The body must deliver what the pattern promises. A list pattern needs the
   full list; a "guaranteed" or "secret" pattern needs a real, specific answer.
 - Use real numbers only. "7 mistakes" means seven.
-- Cut to the network: long titles for blogs and YouTube, short hooks for X.
+- Cut to the network: long titles for blogs, short hooks for X.
 
 ## Problems and mistakes
 

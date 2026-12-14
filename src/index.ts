@@ -148,10 +148,6 @@ yargs(hideBin(process.argv))
         .example(
           '$0 posts:create -c "Tweet content" -s "2026-12-31T12:00:00Z" --settings \'{"who_can_reply_post":"everyone"}\' -i "integration-id"',
           'X (Twitter) post with reply settings'
-        )
-        .example(
-          '$0 posts:create -c "Video description" -s "2026-12-31T12:00:00Z" --settings \'{"title":"My Video","type":"public"}\' -i "youtube-id"',
-          'YouTube post with title and visibility'
         );
     },
     createPost as any
@@ -381,10 +377,6 @@ yargs(hideBin(process.argv))
           describe: 'Integration ID',
           type: 'string',
         })
-        .example(
-          '$0 integrations:settings youtube-456',
-          'Get settings schema for a YouTube integration'
-        )
         .example(
           '$0 integrations:settings instagram-123',
           'Get settings schema and tools for an Instagram integration'

@@ -88,14 +88,6 @@ yet. Never plan posts for a network Posty does not offer.
   bigger batches over more days.
 - **Settings:** privacy and posting method are required.
 
-## YouTube
-
-- **Shape:** a title, a description and the video; Shorts are 9:16.
-- **Title:** clear promise, specific, front-load the topic words people
-  search for. The thumbnail is the user's.
-- **Volume:** YouTube accepts about 10 uploads per account in 24 hours.
-- **Settings:** a title and a type are required; ask the user about privacy.
-
 ## Pinterest
 
 - **Shape:** a picture people want to save (vertical works best), or a video

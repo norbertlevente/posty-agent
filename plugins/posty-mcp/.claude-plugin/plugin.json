@@ -2,7 +2,7 @@
   "name": "posty",
   "displayName": "Posty: Social Media Scheduler",
   "version": "1.4.5",
-  "description": "Social media scheduler for Claude: write, schedule and publish posts to 20 platforms, including Facebook, Instagram, X (Twitter), LinkedIn, TikTok, YouTube, Threads, Bluesky, Pinterest, Mastodon, Tumblr, WordPress, Telegram, Discord and Slack, with a content calendar and photo and video uploads in full quality. You connect in your browser.",
+  "description": "Social media scheduler for Claude: write, schedule and publish posts to 19 platforms, including Facebook, Instagram, X (Twitter), LinkedIn, TikTok, Threads, Bluesky, Pinterest, Mastodon, Tumblr, WordPress, Telegram, Discord and Slack, with a content calendar and photo and video uploads in full quality. You connect in your browser.",
   "author": {
     "name": "Norbert Kiss"
   },
@@ -19,7 +19,6 @@
     "twitter",
     "linkedin",
     "tiktok",
-    "youtube",
     "threads",
     "bluesky",
     "telegram",
