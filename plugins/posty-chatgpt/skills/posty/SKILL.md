@@ -1,6 +1,6 @@
 ---
 name: posty
-description: Plan, write, preview, schedule, list and delete social media posts with Posty (Facebook, Instagram, X, LinkedIn, TikTok, Threads, Bluesky, Telegram, Discord, Slack, Pinterest), and open the Posty app. Use for anything about the user's social media calendar, posting, scheduling or publishing.
+description: Plan, write, preview, schedule, list and delete social media posts with Posty (Facebook, Instagram, X, LinkedIn profiles and company pages, TikTok, YouTube, Threads, Bluesky, Pinterest, Google Business Profile, Telegram, Discord, Slack, Mastodon, Pixelfed, Tumblr, WordPress, Ghost, DEV, Google Chat, Microsoft Teams), and open the Posty app. Use for anything about the user's social media calendar, posting, scheduling or publishing.
 ---
 
 # Posty
@@ -56,6 +56,10 @@ checks it, shows it and publishes it. The Posty tools do all the work.
 - Entries after the first in `postsAndComments` are a thread on X, Threads and
   Bluesky, and comments on LinkedIn and Facebook. Ask which the user wants.
 - X posts get no links; `preview_post` shows the links it removes.
+- YouTube is drafts only: a YouTube post made here is always saved as a draft,
+  even when the user asks to schedule or publish it. Tell the user before you
+  save it (`preview_post` warns too). `create_post` returns a link to the
+  draft; give it to the user, who opens it and presses Schedule or Post now.
 - `delete_post` refuses a published post. It deletes one channel; pass
   `allChannels: true` only when the user wants every channel of the post.
   Ask before you delete.

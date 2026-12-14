@@ -23,6 +23,7 @@ payload for one.
 | Telegram | `telegram` | **no** | Publishing verified |
 | Discord | `discord` | yes, `channel` required | Publishing verified |
 | Slack | `slack` | yes, `channel` required | Publishing verified |
+| YouTube | `youtube` | yes | Live, saved as a draft (the user publishes it in Posty) |
 | TikTok | `tiktok` | yes | Publishing verified |
 | Pinterest | `pinterest` | yes, `board` required | Live for everyone since 2026-10-27 |
 | Mastodon (mastodon.social) | `mastodon` | **no** | BETA |
@@ -34,8 +35,8 @@ payload for one.
 | Ghost | `ghost` | yes, `title` required | BETA |
 | Google Chat | `google-chat` | **no** | BETA |
 | Microsoft Teams | `microsoft-teams` | **no** | BETA |
-| Google Business Profile | `gmb` | yes, all optional | Coming soon, not schedulable yet |
-| LinkedIn Pages | `linkedin-page` | yes, same as LinkedIn | Coming soon, not schedulable yet |
+| Google Business Profile | `gmb` | yes, all optional | Live |
+| LinkedIn Pages | `linkedin-page` | yes, same as LinkedIn | Live |
 
 Source of truth for everything on this page:
 `libraries/nestjs-libraries/src/dtos/posts/providers-settings/*.ts` in the Posty
@@ -77,12 +78,13 @@ posty posts:create --json post.json
   "shortLink": false,
   "tags": [],
   "posts": [{
-    "integration": { "id": "<tiktok-integration-id>" },
-    "value": [{ "content": "Video caption", "image": [{ "id": "…", "path": "https://…" }] }],
+    "integration": { "id": "<youtube-integration-id>" },
+    "value": [{ "content": "Video description", "image": [{ "id": "…", "path": "https://…" }] }],
     "settings": {
-      "__type": "tiktok",
-      "privacy_level": "PUBLIC_TO_EVERYONE",
-      "content_posting_method": "DIRECT_POST"
+      "__type": "youtube",
+      "title": "Video title",
+      "type": "public",
+      "tags": [{ "value": "tech", "label": "Tech" }]
     }
   }]
 }
@@ -199,6 +201,45 @@ posty posts:create -c "Post text" -s "2026-12-31T12:00:00Z" -i "$THREADS_ID"
 ## Bluesky — `bluesky`
 
 **No settings.** Same as Threads.
+
+---
+
+## YouTube — `youtube`
+
+Through the CLI and the API a YouTube post is always saved as a draft, also
+with `--type schedule` or `now`. The answer's `notices` carry a link to the
+draft in Posty, where the user presses Schedule or Post now.
+
+| Field | Required | Values |
+|---|---|---|
+| `title` | **yes** | 2–100 characters |
+| `type` | **yes** | `public`, `private`, `unlisted` |
+| `selfDeclaredMadeForKids` | no | `yes`, `no` |
+| `thumbnail` | no | A media object from `posty upload` |
+| `tags` | no | array of `{ value, label }` |
+
+The post's `-c` content becomes the **video description**. `title` is separate
+and is the video's title.
+
+**The tag budget is 500 characters in total across every tag**, not per tag.
+A tag containing whitespace costs two extra characters against that budget,
+because YouTube wraps it in quotes. Over the budget is a `400` naming the
+limit.
+
+There is **no `playlistId` field** and no way to add a video to a playlist
+through the API. Earlier documentation claimed otherwise.
+
+```bash
+VIDEO=$(posty upload video.mp4 | jq -r '.path')
+posty posts:create \
+  -c "Full video description…" \
+  -s "2026-12-31T12:00:00Z" \
+  --settings '{"title":"How to build a CLI","type":"public","selfDeclaredMadeForKids":"no","tags":[{"value":"tech","label":"Tech"},{"value":"tutorial","label":"Tutorial"}]}' \
+  -m "$VIDEO" \
+  -i "$YT_ID"
+```
+
+Only MP4 uploads. See [SUPPORTED_FILE_TYPES.md](./SUPPORTED_FILE_TYPES.md).
 
 ---
 
@@ -338,14 +379,14 @@ posty integrations:list
 
 X_ID=$(posty integrations:list  | jq -r '.[] | select(.identifier=="x")        | .id')
 IG_ID=$(posty integrations:list | jq -r '.[] | select(.identifier=="instagram")| .id')
+YT_ID=$(posty integrations:list | jq -r '.[] | select(.identifier=="youtube")  | .id')
 ```
 
 `identifier` is the provider; `__type` in JSON mode is the same string.
 
-If a channel is not in `integrations:list`, the user cannot post to it. For
-Google Business Profile and LinkedIn company pages that is the expected state
-until those platforms approve the app (personal LinkedIn profiles work).
-Pinterest is live for everyone.
+If a channel is not in `integrations:list`, the user cannot post to it: they
+connect it in Posty first. Pinterest, Google Business Profile and LinkedIn
+company pages are live.
 
 ---
 

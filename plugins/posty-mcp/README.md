@@ -2,7 +2,7 @@
 
 With Posty you can write, schedule and publish social media posts directly in Claude.
 
-Posty connects your accounts on 20 platforms, including Facebook, Instagram, X, LinkedIn, TikTok, YouTube, Threads, Bluesky, Pinterest, Mastodon, Tumblr, WordPress, Telegram, Discord and Slack, so you can plan all of them from one Claude chat.
+Posty connects your accounts on 21 platforms, including Facebook, Instagram, X, LinkedIn, TikTok, YouTube, Threads, Bluesky, Pinterest, Google Business Profile, Mastodon, Tumblr, WordPress, Telegram, Discord and Slack, so you can plan all of them from one Claude chat.
 
 You write the post with Claude, and Posty publishes it. Posty writes no text of its own.
 

@@ -3,7 +3,7 @@
 A skill that teaches a coding agent (Claude Code and other agents with a
 terminal) to use the `posty` command line tool to write, schedule and publish
 social media posts with Posty (https://posty.hu): Facebook, Instagram, X,
-LinkedIn, TikTok, Threads, Bluesky, Pinterest, Telegram, Discord and
+LinkedIn, TikTok, YouTube, Threads, Bluesky, Pinterest, Telegram, Discord and
 Slack, plus Mastodon, Pixelfed, Tumblr, WordPress, Ghost, Dev.to, Google Chat
 and Microsoft Teams in beta.
 

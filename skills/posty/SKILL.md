@@ -1,6 +1,6 @@
 ---
 name: posty
-description: Posty schedules and publishes social posts from the command line to Facebook, Instagram, X, LinkedIn, TikTok, Threads, Bluesky, Pinterest, Telegram, Discord and Slack, plus Mastodon, Pixelfed, Tumblr, WordPress, Ghost, Dev.to, Google Chat and Microsoft Teams in beta.
+description: Posty schedules and publishes social posts from the command line to Facebook, Instagram, X, LinkedIn (profiles and company pages), TikTok, YouTube (as drafts), Threads, Bluesky, Pinterest, Google Business Profile, Telegram, Discord and Slack, plus Mastodon, Pixelfed, Tumblr, WordPress, Ghost, Dev.to, Google Chat and Microsoft Teams in beta.
 homepage: https://posty.hu
 metadata: {"openclaw":{"emoji":"🌎","requires":{"bins":[],"env":[]}}}
 ---
@@ -44,6 +44,7 @@ enabled and not supported. Posty adds channels over time, so
 | Instagram (professional account, no Facebook Page) | `instagram-standalone` | Live |
 | LinkedIn (member feed) | `linkedin` | Live |
 | TikTok | `tiktok` | Live |
+| YouTube | `youtube` | Live (saved as a draft; the user publishes it in Posty) |
 | Threads | `threads` | Live |
 | Bluesky | `bluesky` | Live |
 | Pinterest | `pinterest` | Live (a pin needs a `board` id) |
@@ -59,8 +60,8 @@ enabled and not supported. Posty adds channels over time, so
 | Dev.to | `devto` | BETA |
 | Google Chat (a space, by webhook) | `google-chat` | BETA |
 | Microsoft Teams (a channel, by webhook) | `microsoft-teams` | BETA |
-| Google Business Profile | `gmb` | Coming soon, not schedulable yet |
-| LinkedIn Pages (company pages) | `linkedin-page` | Coming soon, not schedulable yet |
+| Google Business Profile | `gmb` | Live |
+| LinkedIn Pages (company pages) | `linkedin-page` | Live |
 
 **Pinterest is live for everyone** (since 2026-10-27). A pin needs a `board`
 id in `--settings`; get the ids with `posty integrations:trigger <id> boards`.
@@ -70,9 +71,14 @@ many real accounts yet. Say so when the user picks one. Several need settings
 (a title for WordPress, Dev.to and Ghost); check `integrations:settings` and
 PROVIDER_SETTINGS.md.
 
-**Google Business Profile and LinkedIn Pages are coming soon.** Those platforms
-have not approved Posty yet, so the user cannot connect them. Personal LinkedIn
-profiles (`linkedin`) work today.
+**YouTube is drafts only.** Through the CLI and the API a YouTube post is
+always saved as a draft, also with `--type schedule` or `now`. The `notices` of
+the answer carry a link to the draft in Posty: give it to the user, who opens it
+and presses Schedule or Post now. Say this before you save the post. YouTube
+still needs a `title` and a `type` (the privacy setting).
+
+**Google Business Profile and LinkedIn Pages (company pages)** connect in
+Posty like the other channels; check `integrations:settings` for their options.
 
 **`integrations:list` is the truth.** The table says what Posty supports; that
 command says what THIS user has connected. Never post to an id that is not in
@@ -342,17 +348,20 @@ its `value` (the entries: `content` and `image`, the media items) and its
   "tags": [],
   "posts": [
     {
-      "integration": { "id": "<instagram-id>" },
+      "integration": { "id": "<youtube-id>" },
       "value": [
         {
-          "content": "Reel caption",
+          "content": "Video description",
           "image": [
             { "id": "v1", "path": "<.path from posty upload>", "alt": "What the video shows", "thumbnailTimestamp": 2500 }
           ]
         }
       ],
       "settings": {
-        "post_type": "post"
+        "title": "Video title",
+        "type": "public",
+        "selfDeclaredMadeForKids": "no",
+        "tags": [{ "value": "tech", "label": "Tech" }]
       }
     },
     {
@@ -455,7 +464,7 @@ string `integrations:trigger` accepts. Never guess a method name.
 | Pinterest (`pinterest`) | `boards` | `settings.board` |
 | Discord (`discord`) | `channels` | `settings.channel` |
 | Slack (`slack`) | `channels` | `settings.channel` |
-| X, Facebook, Instagram without a Page, Threads, Bluesky, LinkedIn, TikTok, Telegram | none | |
+| X, Facebook, Instagram without a Page, Threads, Bluesky, YouTube, LinkedIn, TikTok, Telegram | none | |
 
 For the beta channels (WordPress and Dev.to have some), read `tools` from
 `integrations:settings`. A method that
@@ -486,7 +495,8 @@ posty integrations:trigger "$PIN_ID" boards | jq '.output'
    to post it on X themselves.
 4. **Read `notices` in every `posts:create` result and tell the user.** It
    lists the links that were removed, and the 24 hour caps: some platforms
-   accept only so many posts from one account in 24 hours (TikTok about 15). Past the cap, offer to spread the posts over more days.
+   accept only so many posts from one account in 24 hours (TikTok about 15).
+   A YouTube post is saved as a draft and its notice carries the link to it. Past the cap, offer to spread the posts over more days.
 5. **HTTP 402: the monthly X quota is used up.** The workspace has a monthly
    number of X posts (each thread entry counts as one). When it is used up, X
    posts can only be saved as drafts until the reset date the message gives.
@@ -579,6 +589,7 @@ listed does not exist, and sending it is a `400`. All channels:
   `graduation_strategy` (`MANUAL` or `SS_PERFORMANCE`).
 - **TikTok (`tiktok`):** `privacy_level` and `content_posting_method`
   **required**.
+- **YouTube (`youtube`):** `title` and `type` **required**.
 - **Pinterest (`pinterest`):** `board` **required** (from the `boards` tool);
   optional `title` (up to 100 characters) and `link`.
 - **Discord, Slack:** `channel` **required** (from the `channels` tool).
@@ -691,6 +702,6 @@ posty posts:create --help
 - PROVIDER_SETTINGS.md: the settings of every channel.
 - SUPPORTED_FILE_TYPES.md: the eight accepted media types.
 - HOW_TO_RUN.md: installing and running the CLI.
-- examples/: ready `--json` files (threads, several channels, TikTok).
+- examples/: ready `--json` files (threads, several channels, YouTube, TikTok).
 - The `posty-writing` skill: ideas, hooks, formats and a check before
   publishing.

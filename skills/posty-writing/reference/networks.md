@@ -5,9 +5,8 @@ rules (character limits, required settings, the X rules) come from the
 account's schema and the main `posty` skill; when this file and the schema
 disagree, the schema wins.
 
-The networks below are the ones Posty publishes to today. Google Business
-Profile and LinkedIn company pages are coming soon and cannot be scheduled
-yet. Never plan posts for a network Posty does not offer.
+The networks below are the ones Posty publishes to today. Never plan posts
+for a network Posty does not offer.
 
 ## X
 
@@ -45,7 +44,7 @@ yet. Never plan posts for a network Posty does not offer.
   is the post on its own and the link in the first comment; in Posty that is
   the second entry (the second `-c` with the CLI, the second entry of
   `postsAndComments` with the MCP tools), which LinkedIn shows as a comment.
-- **Today:** personal profiles only; company pages are coming soon.
+- **Today:** personal profiles and company pages.
 
 ## Instagram
 
@@ -87,6 +86,14 @@ yet. Never plan posts for a network Posty does not offer.
 - **Volume:** TikTok accepts about 15 posts per account in 24 hours; spread
   bigger batches over more days.
 - **Settings:** privacy and posting method are required.
+
+## YouTube
+
+- **Shape:** a title, a description and the video; Shorts are 9:16.
+- **Title:** clear promise, specific, front-load the topic words people
+  search for. The thumbnail is the user's.
+- **Volume:** YouTube accepts about 10 uploads per account in 24 hours.
+- **Settings:** a title and a type are required; ask the user about privacy.
 
 ## Pinterest
 

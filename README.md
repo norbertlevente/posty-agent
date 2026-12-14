@@ -530,6 +530,7 @@ made for.
 | Instagram (no Facebook Page) | `instagram-standalone` | `post_type` required |
 | LinkedIn | `linkedin` | none required |
 | TikTok | `tiktok` | `privacy_level`, `content_posting_method` required |
+| YouTube | `youtube` | `title`, `type` required |
 | Threads | `threads` | none |
 | Bluesky | `bluesky` | none |
 | Telegram | `telegram` | none |
@@ -538,8 +539,9 @@ made for.
 | Pinterest | `pinterest` | `board` required (from the `boards` tool) |
 
 In beta: Mastodon (`mastodon`, `mastodon-custom`), Pixelfed, Tumblr,
-WordPress, Ghost, Dev.to, Google Chat and Microsoft Teams. Coming soon: Google
-Business Profile and LinkedIn company pages.
+WordPress, Ghost, Dev.to, Google Chat and Microsoft Teams. Also live: Google
+Business Profile and LinkedIn company pages. A YouTube post made through the
+CLI or the API is saved as a draft, which you publish in Posty.
 
 `integrations:list` shows which channels you can actually use. The table is
 what Posty supports; the command output is what you have connected, and it can

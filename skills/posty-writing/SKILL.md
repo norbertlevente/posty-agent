@@ -1,6 +1,6 @@
 ---
 name: posty-writing
-description: Write social media posts people stop for and read to the end, then schedule them with Posty. Covers finding post ideas, hooks and headlines, opening lines, formatting and rhythm, threads, the writing rules of each network (X, LinkedIn, Instagram, Threads, Bluesky, Facebook, TikTok, Pinterest and more) and a check before publishing. Writes in the user's language. Use when the user asks to write, rewrite or improve a post, thread, caption, hook or headline, asks what to post about, or wants a post to reach more people.
+description: Write social media posts people stop for and read to the end, then schedule them with Posty. Covers finding post ideas, hooks and headlines, opening lines, formatting and rhythm, threads, the writing rules of each network (X, LinkedIn, Instagram, Threads, Bluesky, Facebook, TikTok, YouTube, Pinterest and more) and a check before publishing. Writes in the user's language. Use when the user asks to write, rewrite or improve a post, thread, caption, hook or headline, asks what to post about, or wants a post to reach more people.
 ---
 
 # Posty writing: posts that get read
@@ -101,7 +101,7 @@ through all four angles, then through each of the six openers below.
 
 ## 2. The hook
 
-The first line (or the title, on blogs) decides whether anyone
+The first line (or the title, on YouTube and blogs) decides whether anyone
 reads the rest. A good hook has these five qualities:
 
 1. **Clear, not clever.** A pun makes a friend smile and a stranger scroll
@@ -149,7 +149,8 @@ Offer the user two or three hooks for the same post and let them pick.
 | X, Threads, Bluesky, Mastodon | the first line, and the first entry of a thread on its own |
 | LinkedIn | the first two or three lines, before "see more" |
 | Instagram | the first sentence of the caption (about 125 characters show), plus the image or the first second of the Reel |
-| TikTok, Reels | the first one to three seconds and the on-screen text |
+| TikTok, Reels, Shorts | the first one to three seconds and the on-screen text |
+| YouTube | the title (and the thumbnail the user makes) |
 | Pinterest | the pin title and the picture; the description adds search words |
 | Facebook | the first line; long posts fold after a few lines |
 | WordPress, Ghost, Dev.to, Tumblr | the title |
@@ -223,7 +224,7 @@ preview shows the result.
 - **Carousel** (LinkedIn image carousel, Instagram multi-image): one point per
   slide, the hook on the first slide, the takeaway on the last. The user
   supplies the images.
-- **Video caption** (TikTok, Reels): the caption supports
+- **Video caption** (TikTok, Reels, Shorts, YouTube): the caption supports
   the video; the hook lives in the first seconds of the video itself.
 - **Post plus first comment** (LinkedIn, Facebook): put the main text in the
   post and a link or extra detail in the first comment. In Posty, the
@@ -239,22 +240,24 @@ Short version; details in [reference/networks.md](./reference/networks.md).
   entry count toward the monthly X allowance.
 - **LinkedIn:** the hook before "see more", short paragraphs, a question at the
   end to draw comments; long text with an image, or an image carousel, does
-  well. Personal profiles only today (company pages are coming soon).
+  well. Personal profiles and company pages.
 - **Instagram:** the picture or Reel first, then a caption whose first sentence
   hooks; a clear call to action; a few relevant hashtags. Reels want 9:16.
 - **Threads, Bluesky, Mastodon:** conversational, short; threads work.
 - **Facebook:** a friendly, local voice; questions and photos; links are fine.
-- **TikTok:** the video carries it; write a caption that makes a clear
-  promise. TikTok takes about 15 posts per account per day.
+- **TikTok, YouTube:** the video carries it; write a caption and (YouTube) a
+  title that make a clear promise. TikTok takes about 15 posts per account per
+  day. A YouTube video is saved as a draft; the user publishes it in Posty.
+- **Google Business Profile:** short local news, an offer or an event, with a
+  photo; say what, where and when, and add a call to action.
 - **Pinterest:** a picture (or a video) people want to save, a clear title,
   a description with the words people search for, and a link to where the
   idea lives. Every pin needs a board.
 - **Blog channels (WordPress, Ghost, Dev.to, Tumblr; beta):** a home for the
   long version of the user's best posts, with a title.
 
-Never offer a network Posty does not support (the main skill has the list;
-Google Business Profile and LinkedIn company pages are coming soon and are not
-schedulable yet).
+Never offer a network Posty does not support (the main skill has the list).
+A YouTube video is saved as a draft, which the user publishes in Posty.
 
 ## 7. Check before publishing
 
@@ -270,7 +273,7 @@ Go through this list for every draft, then show the user:
 7. Every [placeholder] from a template is filled or removed.
 8. It fits the account's character limit (from the schema, not from memory).
 9. Network rules: no link in X posts; the LinkedIn hook sits above "see more";
-   media where the network needs it (Instagram, TikTok, Pinterest).
+   media where the network needs it (Instagram, TikTok, YouTube, Pinterest).
 10. It sounds like the user, not like an advert. Read it aloud.
 11. Hashtags, if any: few and relevant. Emojis, if any: where the user would
     use them.
