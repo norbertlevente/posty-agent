@@ -1,6 +1,6 @@
 ---
 name: posty
-description: Schedule and publish social posts through Posty's MCP tools (Facebook, Instagram, X, LinkedIn, TikTok, Threads, Bluesky, Pinterest, Mastodon, Pixelfed, Tumblr, WordPress, Ghost, DEV, Google Chat, Microsoft Teams, Telegram, Discord, Slack). Use for anything about the user's social media calendar, posting, scheduling or publishing.
+description: Schedule and publish social posts through Posty's MCP tools (Facebook, Instagram, X, LinkedIn, TikTok, YouTube, Threads, Bluesky, Pinterest, Mastodon, Pixelfed, Tumblr, WordPress, Ghost, DEV, Google Chat, Microsoft Teams, Telegram, Discord, Slack). Use for anything about the user's social media calendar, posting, scheduling or publishing.
 ---
 
 # Posty
@@ -66,12 +66,13 @@ for numbers.
 - Confirmation: `preview_post` first, with the same payload you intend to send; show the user the account, handle, local time, character count and any problem; call `create_post` only after the user agrees. `create_post` also gets a client-side confirmation from the host, which is expected.
 - No links on X: X charges for every post with a link, so Posty removes links from X posts and their threads before saving. Do not put links into X posts; if the user wants to share a link on X, tell them to post it on X themselves. `preview_post` lists the links under `warnings`, `create_post` under `notices`: tell the user.
 - 24 hour caps: some platforms accept only so many posts from one account in 24 hours (TikTok about 15). Past that, `preview_post` warns under `warnings` and `create_post` under `notices`; tell the user and offer to spread the posts over more days.
+- YouTube is drafts only: a YouTube post made here is always saved as a draft, even when the user asks to schedule or publish it. Tell the user before you save it (`preview_post` warns too). `create_post` returns a link to the draft in Posty; give it to the user, who opens it and presses Schedule or Post now. YouTube also needs a title and a privacy choice: ask the user.
 - Monthly X quota: the workspace has a monthly number of X posts (each thread entry counts as one). `list_integrations` and `get_integration_schema` show how many are left. When none are left, X posts can only be saved as drafts until the reset date; `preview_post` says so and `create_post` refuses anything else.
 - Alt text and covers: each entry of `create_post`, `preview_post` and `update_post` takes `altText` (a list of strings, one per attachment, in the same order) and `cover` (`{frameSeconds}` for a frame of the video, Instagram and TikTok; `{image}` for a separate picture from an upload, Instagram only, and it wins over the frame). Write alt text that says what the picture shows.
 - Threads vs comments: entries after the first in `postsAndComments` are a thread on X, Threads and Bluesky, but comments on LinkedIn and Facebook. On thread-capable platforms ask which the user wants.
 - Content is HTML with each line in `<p>`. Allowed tags: h1, h2, h3, u, strong, li, ul, p. Never u and strong together.
 - Idempotency: pass an `idempotencyKey` (a UUID you invent per post) to `create_post`. If a call times out, resend the same request with the same key; nothing posts twice.
-- Media: a public web link goes through `upload_media_from_url`. A photo or video on the user's device goes through `create_upload_link`: it shows an upload card where the user drops the file (videos up to 1 GB, mp4 or mov; a mov becomes an mp4 in the browser). When the user presses "Use in a post" on the card you get the paths in a message; otherwise call `list_upload_link_files` after the user says the upload is done. Attach the returned path. If `upload_media_from_url` answers with `lowResolution`, say so and offer the upload card for the original. Reels want 9:16 video.
+- Media: a public web link goes through `upload_media_from_url`. A photo or video on the user's device goes through `create_upload_link`: it shows an upload card where the user drops the file (videos up to 1 GB, mp4 or mov; a mov becomes an mp4 in the browser). When the user presses "Use in a post" on the card you get the paths in a message; otherwise call `list_upload_link_files` after the user says the upload is done. Attach the returned path. If `upload_media_from_url` answers with `lowResolution`, say so and offer the upload card for the original. Reels and Shorts want 9:16 video.
 - Changing a post: `get_post` first, then show the user what will change and call `update_post` after they agree. Only the time: `reschedule_post`. Posty cannot change a post once it is live.
 - Failed posts: `retry_post` lets Posty decide per post, and it never risks posting twice. It retries at once only when nothing can have reached the platform: the media never arrived, a disconnected channel once reconnected, a platform limit once it has passed. Content the platform refused is NOT retried: fix it with `update_post`. When the failure may have come after the platform took the post (a timeout, a server error, an unknown error), or the account has a problem, the answer says so: ask the user to check the platform, then call again with `userConfirmed: true`. Answers carry the platform's exact words (`platformMessage`, `platformResponse`); quote them to the user. Several posts are spread 2 minutes apart. Tell the user the result for each post.
 - Undo: `delete_post` with the id from `list_posts` or `create_post`, only before it publishes, and ask first. It deletes that one channel; ask whether the user means all channels, and pass `allChannels: true` for that. Posty cannot remove a post from a platform once it is live.
@@ -80,12 +81,12 @@ for numbers.
 
 ## Worked example
 
-User: "I have a video on my laptop, post it to TikTok and Reels at 9 tomorrow."
+User: "I have a video on my laptop, post it to TikTok, Reels and Shorts at 9 tomorrow."
 
 1. `get_workspace_context` → today's date and the user's timezone; compute tomorrow 09:00 local → UTC.
-2. `list_integrations` → the TikTok and Instagram channel ids and handles.
+2. `list_integrations` → the TikTok, Instagram and YouTube channel ids and handles.
 3. `create_upload_link` → the upload card appears; ask the user to drop the video on it (or open the link on their phone).
 4. The user presses "Use in a post" on the card, or says it is done → `list_upload_link_files` → the hosted path.
-5. `get_integration_schema` for each of the two; write a caption within each limit.
-6. `preview_post` with the two-channel payload; show the per-account result.
-7. On the user's yes: `create_post` with the same payload and a fresh `idempotencyKey`. Report where and when it is scheduled, in local time.
+5. `get_integration_schema` for each of the three; write a caption within each limit. YouTube also needs a title and a privacy choice: ask the user.
+6. `preview_post` with the three-channel payload; show the per-account result, and say that YouTube will be saved as a draft.
+7. On the user's yes: `create_post` with the same payload and a fresh `idempotencyKey`. Report where and when it is scheduled, in local time. YouTube is a draft: give the user the link from the answer, where they press Schedule or Post now.
