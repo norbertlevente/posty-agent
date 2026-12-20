@@ -1,5 +1,7 @@
 # Posty: Social Media Scheduler
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-norbertlevente-posty-agent-967ed999/badge.svg)](https://www.tensorblock.co/mcp/servers/github-norbertlevente-posty-agent-967ed999)
+
 With Posty you can write, schedule and publish social media posts directly in Claude.
 
 Posty connects your accounts on 21 platforms, including Facebook, Instagram, X, LinkedIn, TikTok, YouTube, Threads, Bluesky, Pinterest, Google Business Profile, Mastodon, Tumblr, WordPress, Telegram, Discord and Slack, so you can plan all of them from one Claude chat.
